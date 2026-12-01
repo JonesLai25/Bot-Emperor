@@ -1,0 +1,71 @@
+{
+  "schema_version": "0.1",
+  "invocation": {
+    "kind": "new_managed_session",
+    "phase": "pre_dispatch",
+    "is_compaction_continuation": false,
+    "post_previously_run": false
+  },
+  "project": {
+    "project_id": "REPLACE_WITH_OBSERVED_ID",
+    "root": "REPLACE_WITH_OBSERVED_ROOT",
+    "evidence_ref": "REPLACE_WITH_ACTIVATION_EVIDENCE"
+  },
+  "package": {
+    "source_commit": "392a25b0691c69f3a954360ec0d8c524856d9012",
+    "manifest_path": "MANIFEST.sha256",
+    "pinned_manifest_sha256": "REPLACE_WITH_TRUSTED_MANIFEST_HASH"
+  },
+  "role": {
+    "assigned": "manager",
+    "observed": "manager",
+    "evidence_ref": "REPLACE_WITH_RUNTIME_ROLE_EVIDENCE",
+    "model_identity": "unknown",
+    "model_identity_status": "NOT_TESTED",
+    "model_identity_required": true
+  },
+  "constitution": {
+    "path": "REPLACE_WITH_CONSTITUTION_ENTRY",
+    "sha256": "REPLACE_WITH_HASH",
+    "evidence_ref": "REPLACE_WITH_READ_EVIDENCE"
+  },
+  "dcf": {
+    "path": "domains/code-small-change.md",
+    "capability_id": "REPLACE_WITH_TASK_CAPABILITY_ID",
+    "version": "REPLACE_WITH_TASK_CAPABILITY_VERSION",
+    "sha256": "REPLACE_WITH_HASH",
+    "evidence_ref": "REPLACE_WITH_READ_EVIDENCE"
+  },
+  "delegation": {
+    "required": true,
+    "phase": "pending_first_real_dispatch",
+    "observed": null,
+    "scope_matches": null,
+    "evidence_ref": null
+  },
+  "persistence": {
+    "state_path": "REPLACE_WITH_TASK_CASE_STATE",
+    "state_sha256": "REPLACE_WITH_HASH",
+    "evidence_ref": "REPLACE_WITH_READBACK_EVIDENCE"
+  },
+  "capabilities": {
+    "recovery": {
+      "required_for_task": false,
+      "maturity": "archived",
+      "behavior_test": "NOT_TESTED",
+      "evidence_ref": "REPLACE_WITH_MATURITY_SOURCE"
+    },
+    "ais": {
+      "required_for_task": false,
+      "maturity": "not_implemented",
+      "behavior_test": "NOT_TESTED",
+      "evidence_ref": "REPLACE_WITH_MATURITY_SOURCE"
+    }
+  },
+  "other_runtime_checks": {
+    "history_inheritance": "NOT_TESTED",
+    "permissions": "NOT_TESTED",
+    "nested_dispatch": "NOT_TESTED",
+    "post_compaction_persistence": "NOT_TESTED"
+  }
+}
