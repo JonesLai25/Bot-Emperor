@@ -16,11 +16,12 @@ This opt-in package contains shared responsibility guidance, proposed contracts,
 - [`contracts/ir-resource.md`](contracts/ir-resource.md) — proposed request/result/review/resource exchange fields.
 - [`work-contract.md`](work-contract.md) — empty task-scoped contract template; it grants no authority.
 - [`case-state.yaml`](case-state.yaml) — empty status template; it is not evidence of a real case.
+- [`.gitattributes`](.gitattributes) — keeps text files in LF form so the byte-level manifest stays verifiable on Windows checkouts.
 - [`MANIFEST.sha256`](MANIFEST.sha256) — SHA-256 inventory for package files, excluding itself.
 - [`domains/code-small-change.md`](domains/code-small-change.md) — generic decimal-integer parsing example; not an implementation or repository-specific change.
 - [`domains/animation-limited-motion.md`](domains/animation-limited-motion.md) — optional, unvalidated animation capability contract for manual use; no assets or source media are included.
 
-Some included files share names with research drafts but were reworked and reorganized; they are not byte-for-byte copies of those source files. `MANIFEST.sha256` identifies the bytes in this candidate only. It does not prove source identity, authorship, redistribution rights, correctness, or acceptance. The manifest itself is excluded from its inventory; record its SHA-256 in a trusted task record or pin an immutable source commit. The manifest is not signed.
+Some included files share names with research drafts but were reworked and reorganized; they are not byte-for-byte copies of those source files. `MANIFEST.sha256` identifies the bytes in this candidate only. `.gitattributes` pins LF line endings so Git does not rewrite those bytes on Windows checkouts. The manifest does not prove source identity, authorship, redistribution rights, correctness, or acceptance. The manifest itself is excluded from its inventory; record its SHA-256 in a trusted task record or pin an immutable source commit. The manifest is not signed.
 
 The included files are the author's research and design, edited and reorganized for this candidate. The author has authorized publication of this candidate under the repository's CC BY 4.0 license (see the repository-root `LICENSE`). Original working documents and media are not included. This notice covers the files in this candidate only; it does not grant rights to separate source archives, media, or future task inputs. No copied third-party research excerpts or media were identified in this package during release review.
 
