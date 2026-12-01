@@ -1,0 +1,26 @@
+# AGTF Core — Case State Template
+
+This file is an empty template, not a record of an actual case. Copy it per authorized task and populate only observed facts.
+
+```yaml
+schema_version: "0.1"
+case_id: null
+candidate_version: "0.1.0"
+package_source_revision: null # Pin an immutable, verified source revision when available.
+package_manifest_path: MANIFEST.sha256
+package_manifest_sha256: null # Anchor this value in an independent trusted record.
+contract_ref: work-contract.md
+contract_sha256: null # Fill with the copied contract's actual hash before relying on it.
+status: initialized # initialized | running | ended
+outcome: null # accepted | failed | cancelled | null
+owner: null
+last_observed_at: null
+accepted_artifacts: []
+in_flight: [] # Include only work that is actually observed to be in flight.
+pending: []
+blockers: []
+unknowns: []
+evidence_refs: []
+```
+
+Use `null` or `unknown` when a value has not been observed. Do not fabricate a case ID, owner, running task, acceptance, or evidence. Update this state through the authorized case owner; a revision value is not a lock or concurrency control.
