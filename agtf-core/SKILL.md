@@ -27,3 +27,7 @@ Use this as an opt-in reference only. The package is a design candidate; it is n
 ## Manual staging
 
 To stage this skill, place the complete package directory under a Codex skill location approved for the intended scope, keeping this `SKILL.md` at the package root. Confirm the actual supported location and discovery behavior for the target runtime. Do not modify global configuration or another project as part of staging unless separately authorized. The package has not been installed or runtime-discovered in this task.
+
+## Shared task-support Skills
+
+When a task explicitly adopts this AGTF Core and needs collaboration planning or execution-resource selection, consult the shared [`heterogeneous-agent-collaboration`](../heterogeneous-agent-collaboration/SKILL.md) or [`resource-aware-dispatch`](../resource-aware-dispatch/SKILL.md) Skill for that decision, respectively. These references are supplementary and do not opt a task into AGTF Core, authorize delegation or resource use, install the linked Skills, or override user, project, runtime, or higher-priority constraints. The shared Skills may also be used independently when relevant to a task that has not adopted AGTF Core.

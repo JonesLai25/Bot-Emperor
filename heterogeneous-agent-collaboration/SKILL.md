@@ -34,3 +34,11 @@ While agents run, do useful independent work; otherwise use the runtime's blocki
 ## Runtime-specific guidance
 
 For Codex, inspect the currently provided collaboration tool documentation and model inventory. When delegation is allowed, `spawn_agent` supports an explicit `model` and, when supported, `reasoning_effort`. A fresh context such as `fork_turns: "none"` requires the full minimum operational context in the task; the default may inherit the parent model. Use `send_message` for corrections to an active agent, `followup_task` for additional work on an available agent, and `wait_agent` for completion events where available. Do not assume tools, model names, context semantics, or agent teardown operations exist in another runtime; use its actual documented equivalents and obey its current restrictions.
+
+## Keep project state separate from execution detail
+
+For long-lived or multi-domain work, keep the goal, authorization boundary, milestones, dependencies, decisions, blockers, handoffs, and acceptance state concise and durable. Delegate bounded implementation or investigation when its expected benefit exceeds handoff, coordination, and review costs. The project owner retains integration and final acceptance responsibility.
+
+Executors should retain detailed logs and return the deliverable, decisive acceptance evidence, unresolved blockers, and the state needed for the next owner decision. This can reduce management-context clutter, but does not guarantee isolation or prevent context loss; preserve checkpoints and verify outcomes. For resource inventory, costs, and current availability, use the `resource-aware-dispatch` Skill instead of duplicating its procedures here.
+
+This guidance does not require delegation for simple, converged work and does not override explicit user or project role/model constraints.
