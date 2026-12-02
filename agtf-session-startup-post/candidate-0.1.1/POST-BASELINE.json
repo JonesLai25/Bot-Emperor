@@ -1,0 +1,15 @@
+{
+  "candidate_version": "0.1.1",
+  "status": "candidate_manual_only_not_activated",
+  "base_core_version": "0.1.0",
+  "base_public_commit": "392a25b0691c69f3a954360ec0d8c524856d9012",
+  "base_public_manifest_sha256": "2d2b3c0b8c431296a97bbc1aa987543f5489bc2771193470c622411f169e9dc6",
+  "local_read_only_source": "https://github.com/JonesLai25/Bot-Emperor/tree/392a25b0691c69f3a954360ec0d8c524856d9012/agtf-core",
+  "published_base_modified": false,
+  "integration": "manual SKILL entry + standalone POST + deterministic PowerShell classifier; no runtime hook",
+  "deployment_candidate": "sandbox/agtf-core-ci/cd-proposal/AGTF_CORE_PILOT.md remains candidate_not_activated and unchanged",
+  "native_initialization_evidence": "sandbox/agtf-core-ci/native-entry/REPORT.md reports no verified project-created hook/template in the inspected UI/tool schema",
+  "recovery": { "maturity": "archived", "behavior_test": "NOT_TESTED" },
+  "ais": { "maturity": "not_implemented", "behavior_test": "NOT_TESTED" },
+  "rollback": "Remove only sandbox/agtf-session-startup-post/candidate-0.1.1 after confirming this path still contains this candidate; the published source and formal project files remain untouched."
+}
