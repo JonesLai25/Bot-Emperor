@@ -66,7 +66,7 @@ G11 用於必要時查閱與沉澱持久決策；G16 涵蓋單一責任窗口與
 - 使用者要求建立、檢視或調整 AI 組織、角色或操作邊界時，依[組織建置 Skill](https://github.com/JonesLai25/Bot-Emperor/blob/3e1011ec18557417b81ce97efeadba49681a5fb7/bureau-bootstrap/SKILL.md)處理。
 - 使用者明確採用 AGTF 時，才依[AGTF Core Skill](https://github.com/JonesLai25/Bot-Emperor/blob/3e1011ec18557417b81ce97efeadba49681a5fb7/agtf-core/SKILL.md)載入團隊契約；保留原啟用條件，不因本索引強制啟用 AGTF。在明確採用的任務中，需要協作或選資時，再依 Core 內的共用 Skill 連結查閱；連結本身不啟用 AGTF 或授權。
 - 選擇工具、模型、運算資源或委派對象時，按[資源感知派工 Skill](https://github.com/JonesLai25/Bot-Emperor/blob/3e1011ec18557417b81ce97efeadba49681a5fb7/resource-aware-dispatch/SKILL.md)核對需求、授權、目前可用性及驗收；未知保持未知，不從目錄或舊成功推定授權或即時可用。
-- 有差異才校準，理解足用即行：當需求、方向、授權、驗收或交接的理解差異足以改變行動時，依[溝通與認知對齊 Skill](https://github.com/JonesLai25/Bot-Emperor/blob/0496e2daea28080c8c82bc7e0c01f18c9c2283f2/communication-grounding/SKILL.md)建立最小充分共同認知；清楚、低風險的例行工作直接完成。
+- 求同辨異，覆誦校準；知其所需，共識足用即行。當需求、方向、授權、驗收或交接的理解差異足以改變行動時，依[溝通與認知對齊 Skill](https://github.com/JonesLai25/Bot-Emperor/blob/0496e2daea28080c8c82bc7e0c01f18c9c2283f2/communication-grounding/SKILL.md)建立最小充分共同認知；清楚、低風險的例行工作直接完成。
 
 本公開副本是去識別候選。是否原生發現或載入、CI 行為及正式部署，須分別按本案驗收；本檔不宣稱已安裝或自動生效。
 

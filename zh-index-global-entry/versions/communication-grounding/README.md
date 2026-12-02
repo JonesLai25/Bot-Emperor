@@ -11,11 +11,11 @@
 
 ## 本版本更新
 
-1. 在「Skills 的使用情境」新增短句「有差異才校準，理解足用即行」，僅在需求、方向、授權、驗收或交接的理解差異足以改變行動時才指向新 Skill；清楚且低風險的例行工作直接完成。
+1. 在「Skills 的使用情境」新增短句「求同辨異，覆誦校準；知其所需，共識足用即行。」，僅在需求、方向、授權、驗收或交接的理解差異足以改變行動時才指向新 Skill；清楚且低風險的例行工作直接完成。
 2. 新 Skill 連結固定至上述明確 commit。它是參照，不表示 Skill 已載入、自動注入、啟用或授予權限。
 3. 原有五個 Skill 連結與原治理文件保持不變；沒有改動既有 `zh-index-global-entry/AGENTS.md`、`versions/resource-collaboration/` 或 `GOVERNANCE.md`。
 
-本版本 `AGENTS.md` SHA-256：`7C1FCFFAEDBCE2C856A35F2FC064854C544932AFAF45E45FD7827F87C5A67983`。前版來源入口 `AGENTS.md` SHA-256：`8B32DB3F4B26EA76B9FC0BE2EBB472812266487E7249DEAF6DB465C973CAD201`。
+本版本 `AGENTS.md` SHA-256：`7333AFB99B69F15DEB00EEC4152F8C97A407196567E2ED2D4FC451218982F36C`。前版來源入口 `AGENTS.md` SHA-256：`8B32DB3F4B26EA76B9FC0BE2EBB472812266487E7249DEAF6DB465C973CAD201`。
 
 ## 驗收範圍與限制
 
