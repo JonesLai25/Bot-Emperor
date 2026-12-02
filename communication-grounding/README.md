@@ -12,6 +12,6 @@ The reported CI-01 and CI-02 clean run 003 results passed only within their froz
 
 ## Rights and rollback
 
-This is a publication review candidate. Confirm the applicable distribution rights and target repository scope before publishing it. No license is asserted by this README.
+Unless otherwise noted, this candidate follows the repository's existing [CC BY 4.0 license](../LICENSE). It is prepared for review and has not been published or installed.
 
-If a later release adopts the Skill, rollback can be performed by reverting the additive publication commit, without rewriting branch history. Consumers of a versioned governance entry can instead return to the prior entry snapshot and remove the optional Skill reference.
+If a later release adopts the Skill, rollback can be performed by reverting the additive publication commits in reverse order, without rewriting branch history. Consumers of a versioned governance entry can instead return to the prior entry snapshot and remove the optional Skill reference.
