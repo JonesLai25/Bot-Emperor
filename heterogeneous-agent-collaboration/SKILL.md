@@ -13,6 +13,14 @@ Proactively load and apply this skill when staged work, parallel execution, or c
 - Distinguish management delegation (coordination and cross-stage decisions) from execution delegation (a bounded deliverable). Delegate a coherent stage or independently verifiable outcome, not a collection of needless microtasks. Account for setup, context transfer, review, retries, resource contention, and integration costs.
 - Before delegation, assess the least capable and most economical model and reasoning effort reasonably sufficient for the work, considering complexity, risk, capability, retry and coordination costs. A higher-tier choice needs a reason grounded in those factors; do not assume a platform default is optimal or require every task to use the lowest tier. Keep the assessment proportionate. Prefer deterministic tools for deterministic work and do not bind a model to a permanent role. When the tool supports it and higher-priority instructions permit, explicitly specify both model and reasoning effort. If an override is unavailable or prohibited, follow that constraint and record the effective choice or uncertainty; if the effective effort is unreported, treat it as unknown.
 
+## Separate decision authority from useful information
+
+Information can support a decision without granting authority to make it. Identify who owns the decision under the current task and project rules. Share the relevant evidence, assumptions, options, and recommendation; do not make a reserved decision or take its dependent action without authority.
+
+A missing decision role does not excuse withholding authorized fact-finding, bounded analysis, execution, or handoff that the responsible owner needs. If the decision owner or boundary is unclear, state the specific gap and route it to the appropriate owner while continuing independent authorized work. Close your own stage with its deliverable, evidence, unresolved blocker, and handoff; an opinion, assignment, or sent message alone does not close it.
+
+For a short example, read [decision authority and useful information](references/decision-authority-information-case.md) when this distinction affects the next action.
+
 ## Optional strategy: Barbell Intelligence Allocation (EXPERIMENTAL)
 
 When deliberately adopted for a task, this strategy uses the lead agent's verified resource tier as the reference for the whole organization. Do not create another agent at that tier at any depth, including through indirect delegation, different reasoning effort, or unverified default inheritance. If the platform cannot specify and confirm the tier, choose another feasible approach and do not claim this strategy is in use. Tier classification requires evidence from the environment, not model names or version numbers alone.
