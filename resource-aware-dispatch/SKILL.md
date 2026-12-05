@@ -41,6 +41,8 @@ Tool availability, a resource catalog entry, a queue position, a reservation, or
 
 If a resource depends on local policy, host-specific admission, or a separate resource catalog, consult that approved source only when it is available and its identity/version can be verified. Resolve references relative to the relevant Skill or project where possible; do not substitute guessed paths or stale host data. If required policy or evidence is unavailable, keep dependent facts unknown, avoid the dependent action, and continue independent work.
 
+For a short example of applying these boundaries when separate projects dispute priority for a shared resource, see [responsibility-boundary case](references/responsibility-boundary-case.md). It illustrates role boundaries only; follow the actual policy and task-specific direction, and do not infer a general queue order.
+
 ## Execute and accept
 
 Record the selected resource, reason, material live checks, authorization basis, result, acceptance evidence, and actual resource use when observable. A successful command or a sent request is not by itself task acceptance. Reconcile uncertain process, result, or resource state before retrying, stopping, or releasing resources when those actions could have side effects.
