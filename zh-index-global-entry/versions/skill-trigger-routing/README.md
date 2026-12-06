@@ -1,4 +1,3 @@
-Attempting to perform the InitializeDefaultDrives operation on the 'FileSystem' provider failed.
 # 按需觸發改善路由：公開版本候選
 
 狀態：版本化文件；未部署或安裝。此目錄不代表 Codex runtime 自動載入或執行。
@@ -20,5 +19,4 @@ Attempting to perform the InitializeDefaultDrives operation on the 'FileSystem' 
 ## 回退
 
 本版本只新增目錄，不改動既有入口或版本。若後續採用此版本後需回退，改回 [基線 communication-grounding 入口](../communication-grounding/AGENTS.md)；若要撤下發布，使用新增 revert commit，保留分支歷史。
-
 
