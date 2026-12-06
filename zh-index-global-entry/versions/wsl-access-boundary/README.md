@@ -1,6 +1,6 @@
 # Permission-denial and execution-boundary guidance
 
-Status: review candidate only. It has not been pushed or confirmed loaded. The source window reports one installed-file readback and independent read-only acceptance; I did not independently verify that installation evidence. Runtime loading and behavior remain unknown.
+Status: published for review. Loading and runtime behavior remain unknown. The source window reports one installed-file readback and independent read-only acceptance; I did not independently verify that installation evidence. Runtime loading and behavior remain unknown.
 
 ## Baseline and change
 
