@@ -27,4 +27,4 @@ A single fresh text-only review response was observed: three scenarios aligned w
 - [`AGENTS.md`](AGENTS.md): complete versioned entry for review.
 - [`CASES.md`](CASES.md): de-identified paired text scenarios and evidence limits.
 
-If later approved and published, rollback can remove only this new versioned directory in a follow-up commit; prior public versions remain intact.
+To roll back this published version, a follow-up commit can remove only this version directory; prior public versions remain intact.
