@@ -56,12 +56,13 @@ G11 用於必要時查閱與沉澱持久決策；G16 涵蓋單一責任窗口與
 
 ## Skills 的使用情境
 
-僅在情境符合時才查閱 Skill。列入索引不等於自動啟用或改變角色；本段使用的 Skill 版本均固定在 Bot-Emperor `codexSkills` commit `7bb4c5510661c4bbccb76881da40fb475446bf22`。
+僅在情境符合時才查閱 Skill。列入索引不等於自動啟用或改變角色；本段未另行標示版本的 Skills 固定於 Bot-Emperor `codexSkills` commit `7bb4c5510661c4bbccb76881da40fb475446bf22`；Problem Management 依下列獨立條目固定於 commit `c1a1f92e00d059d1b0363b24be1fe251a65fe44a`。
 
 - 有實質效益的分階段或平行工作時，依[協作 Skill](https://github.com/JonesLai25/Bot-Emperor/blob/7bb4c5510661c4bbccb76881da40fb475446bf22/heterogeneous-agent-collaboration/SKILL.md)評估及安排協作；簡單且已收斂的任務可以直接完成。
 - 使用者明確要求管理與執行分離時，才依[單體 PmBot Skill](https://github.com/JonesLai25/Bot-Emperor/blob/7bb4c5510661c4bbccb76881da40fb475446bf22/pmbot-management/SKILL.md)工作；此索引不將所有任務轉成管理模式。
 - 使用者要求建立、檢視或調整 AI 組織、角色或操作邊界時，依[組織建置 Skill](https://github.com/JonesLai25/Bot-Emperor/blob/7bb4c5510661c4bbccb76881da40fb475446bf22/bureau-bootstrap/SKILL.md)處理。
 - 使用者明確採用 AGTF 時，才依[AGTF Core Skill](https://github.com/JonesLai25/Bot-Emperor/blob/7bb4c5510661c4bbccb76881da40fb475446bf22/agtf-core/SKILL.md)載入團隊契約；保留原啟用條件，不因本索引強制啟用 AGTF。
+- 目前做法失效、重試停滯、問題框架可能有誤或必要依賴阻塞時，先查找是否已有已知有效解法；若可直接採用就直接處理，否則才按需參考[Problem Management Skill](https://github.com/JonesLai25/Bot-Emperor/blob/c1a1f92e00d059d1b0363b24be1fe251a65fe44a/problem-management/SKILL.md)，維持原任務目標、角色、授權與驗收條件。
 
 本公開副本是去識別候選。是否原生發現或載入、CI 行為及正式部署，須分別按本案驗收；本檔不宣稱已安裝或自動生效。
 ## 本機來源及適用範圍

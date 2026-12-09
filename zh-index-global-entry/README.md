@@ -6,7 +6,7 @@
 
 - [`AGENTS.md`](AGENTS.md)：以已部署本機入口為底稿，保留中文常駐索引、載入規則及通用工作經驗，移除或泛化本機識別資料與個人化配置。
 - [`GOVERNANCE.md`](GOVERNANCE.md)：Bot-Emperor 正式治理文件的原樣副本。來源為 [`JonesLai25/Bot-Emperor` `main` commit `dd84feafc6214c10546cd1611e2803a247d3101f`](https://github.com/JonesLai25/Bot-Emperor/tree/dd84feafc6214c10546cd1611e2803a247d3101f)。檔案 SHA-256：`687753ada7c4045eead2d2e41b6a31f88796973604f5f78dc0279b0997ebf77d`。
-- 索引所連結的 Skills 固定於 [`JonesLai25/Bot-Emperor` `codexSkills` commit `7bb4c5510661c4bbccb76881da40fb475446bf22`](https://github.com/JonesLai25/Bot-Emperor/tree/7bb4c5510661c4bbccb76881da40fb475446bf22)。連結只提供來源定位；不表示 Skill 已載入或自動啟用。
+- 除另行標示者外，索引所連結的 Skills 固定於 [`JonesLai25/Bot-Emperor` `codexSkills` commit `7bb4c5510661c4bbccb76881da40fb475446bf22`](https://github.com/JonesLai25/Bot-Emperor/tree/7bb4c5510661c4bbccb76881da40fb475446bf22)。Problem Management v0.3.0 是獨立固定版本例外，固定於 [commit `c1a1f92e00d059d1b0363b24be1fe251a65fe44a`](https://github.com/JonesLai25/Bot-Emperor/tree/c1a1f92e00d059d1b0363b24be1fe251a65fe44a)。連結只提供來源定位；不表示 Skill 已載入或自動啟用。
 
 ## 與來源入口的差異
 
