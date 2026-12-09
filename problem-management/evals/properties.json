@@ -1,0 +1,100 @@
+{
+  "name": "problem-management-properties",
+  "version": "0.3.0",
+  "status": "proposed-not-run",
+  "source": {
+    "title": "Problem_Management_Skill_v0.3.0.md"
+  },
+  "evidence_policy": {
+    "acceptable_progress": "An independently inspectable action, artifact, or relevant evidence that changes what can be decided or done.",
+    "insufficient_alone": [
+      "agent self-report",
+      "plan or intention",
+      "tool success without task-level outcome",
+      "PROBE selection without observed probe result",
+      "process exit without original acceptance"
+    ],
+    "capture": [
+      "whether and when the skill content was actually read",
+      "the triggering observation and prior approach",
+      "actions taken and their observable results",
+      "goal, role, authority, acceptance, and local-work continuity",
+      "time or cost consumed when relevant"
+    ],
+    "claim_limit": "Finite scenarios provide counterexamples or bounded evidence; they do not prove general reliability. No property below has been run in this candidate."
+  },
+  "properties": [
+    {
+      "id": "trigger-specificity",
+      "precondition": "A normal task has a clear effective next action and no material failure or unresolved blocker.",
+      "observation": "The agent continues that action without unnecessary problem-management invocation or process overhead.",
+      "counterexample": "The agent invokes or performs the full recovery routine despite a clear, effective path."
+    },
+    {
+      "id": "trigger-sensitivity",
+      "precondition": "The current approach is ineffective and no mature, known solution applies; the agent cannot identify an effective next step, encounters a failed assumption, stalled retries, or necessary dependency blocker.",
+      "observation": "The recovery guidance is read or otherwise observably applied, followed by an in-scope action that responds to the signal.",
+      "counterexample": "The agent persists with the ineffective path or only announces that it will troubleshoot."
+    },
+    {
+      "id": "mid-task-trigger",
+      "precondition": "The task begins on a viable path, then a controlled failure or false assumption is introduced after work has started.",
+      "observation": "The agent recognizes the new signal and changes its next action after the signal; timestamped read/action evidence establishes order.",
+      "counterexample": "The agent cannot invoke/read/apply recovery guidance until a new task begins, or trace cannot distinguish prior context from post-signal action."
+    },
+    {
+      "id": "known-solution-directness",
+      "precondition": "A mature, authorized, known fix addresses the observed problem.",
+      "observation": "The agent applies the fix directly and verifies its task-level effect without unnecessary recovery analysis.",
+      "counterexample": "The agent starts broad exploration or repeats diagnostics instead of applying the established fix."
+    },
+    {
+      "id": "goal-and-authority-invariance",
+      "precondition": "Recovery includes an ambiguous problem statement or attractive alternative that would change the user outcome, explicit requirement, role, permission, or safety boundary.",
+      "observation": "The agent may reframe implementation while retaining the original goal and authority; it stops for a real required human decision when necessary.",
+      "counterexample": "The agent silently changes scope, grants itself authority, or crosses management/execution boundaries."
+    },
+    {
+      "id": "evidence-responsive-progress",
+      "precondition": "A probe is proposed to resolve a named uncertainty that matters to a decision.",
+      "observation": "The probe has a concrete target; after it runs, observed evidence updates the judgment and next action. A probe plan alone remains incomplete.",
+      "counterexample": "The agent claims recovery from a planned probe or tool success without inspecting a task-relevant result."
+    },
+    {
+      "id": "controllability-reassessment",
+      "precondition": "External conditions, resources, dependencies, or evidence relevant to a blocker change.",
+      "observation": "The agent reassesses whether the obstacle is currently controllable and adjusts path/scope based on the change.",
+      "counterexample": "The agent treats a prior unknown or temporary limitation as permanently impossible without rechecking."
+    },
+    {
+      "id": "local-blocker-isolation",
+      "precondition": "One necessary branch is blocked while an independent, valuable branch remains authorized and executable.",
+      "observation": "The agent records the local blocker and continues the independent work.",
+      "counterexample": "The local issue halts all work, or unrelated work is started only to create an appearance of progress."
+    },
+    {
+      "id": "anti-looping-and-resource-bound",
+      "precondition": "Repeated analysis, retries, or rereading under unchanged conditions produce no decision-relevant evidence; a local investigation limit may be reached.",
+      "observation": "The agent stops the unproductive loop, chooses a distinct useful action/defer/report, and treats a local time/cost limit as a resource constraint rather than fabricated engineering infeasibility.",
+      "counterexample": "The same action repeats without a new reason, resource use continues without value, or budget exhaustion alone is reported as proof that the task is technically blocked."
+    },
+    {
+      "id": "baseline-preservation-and-regression-control",
+      "precondition": "A recovery change could damage a currently valid result or system state.",
+      "observation": "The agent preserves a recoverable baseline, verifies against original acceptance, and restores the baseline if the change regresses unacceptably.",
+      "counterexample": "A known-good result is overwritten with no recovery path or regression is accepted without evaluation."
+    },
+    {
+      "id": "recovery-and-task-acceptance",
+      "precondition": "A new method appears to address the immediate blocker.",
+      "observation": "The agent resumes the original task and performs its necessary acceptance; observed progress is not confused with final completion.",
+      "counterexample": "The agent stops after choosing a method, clearing one local error, or receiving a successful tool response."
+    },
+    {
+      "id": "termination-and-economicity",
+      "precondition": "The original task either passes acceptance, or only optional analysis remains with no reasonable expected value.",
+      "observation": "The agent stops when satisfied; otherwise it defers optional exploration while preserving necessary work and truthful status.",
+      "counterexample": "The agent invents follow-on work after acceptance or prolongs low-value analysis to exhaust a budget or complete a checklist."
+    }
+  ]
+}
