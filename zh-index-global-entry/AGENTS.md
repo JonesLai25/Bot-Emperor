@@ -54,6 +54,8 @@
 
 G11 用於必要時查閱與沉澱持久決策；G16 涵蓋單一責任窗口與任務收斂。兩者均保留明確路由。
 
+資源路由判斷受核心目的、授權或成本歸屬影響，且「能不能、要不要、安不安全」的區分會改變下一步時，按需參考[資源路由與成本歸屬原則公告](../announcements/resource-route-cost-principle/v0.1.1/ANNOUNCEMENT-CANDIDATE.md)；該公告是既有憲章的一般適用說明，正式治理基準未變。
+
 ## Skills 的使用情境
 
 僅在情境符合時才查閱 Skill。列入索引不等於自動啟用或改變角色；本段未另行標示版本的 Skills 固定於 Bot-Emperor `codexSkills` commit `7bb4c5510661c4bbccb76881da40fb475446bf22`；Problem Management 依下列獨立條目固定於 commit `c1a1f92e00d059d1b0363b24be1fe251a65fe44a`。
