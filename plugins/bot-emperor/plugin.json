@@ -1,0 +1,14 @@
+{
+  "name": "bot-emperor",
+  "displayName": "Bot-Emperor Governance & Skills",
+  "version": "1.0.0",
+  "description": "Principle-based multi-agent governance charter (P01-P23, G01-G16) and 11 operational skills adapted from Bot-Emperor codexSkills for Antigravity.",
+  "author": "JonesLai25",
+  "homepage": "https://github.com/JonesLai25/Bot-Emperor",
+  "repository": "https://github.com/JonesLai25/Bot-Emperor",
+  "suggestedPrompts": [
+    "依 Bot-Emperor 憲章檢視本任務的目標、授權邊界與可證偽驗收條件",
+    "評估此任務是否需要異質子代理協作或直接以確定性工具完成",
+    "啟動 communication-grounding 校準目前需求歧義與交付範圍"
+  ]
+}
