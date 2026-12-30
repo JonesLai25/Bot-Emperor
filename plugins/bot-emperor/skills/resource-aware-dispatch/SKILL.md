@@ -23,11 +23,11 @@ Prefer a deterministic tool (such as PowerShell/Python/Node scripts via `run_com
 
 Check only the facts material to the choice, using current authoritative or runtime evidence where available. Record unknowns as `unknown` rather than inferring them from a catalog, role label, model name, prior run, or successful command.
 
-For model-backed execution (including Antigravity `invoke_subagent` `Model` tiers such as `inherit`, `flash_lite`, `flash`, `pro`), keep these facts separate:
+For model-backed execution (including Antigravity `invoke_subagent` `Model` tiers such as `inherit`, `flash_lite`, `flash`, `pro`, and optional local `codex-bridge` MCP slugs such as `gpt-6-luna` or `gpt-6.3-astra`), keep these facts separate:
 
 1. requested model, provider, and tier/effort;
 2. the actual model/provider/backend route, which requires runtime or tool evidence;
-3. account or product-plan entitlement (e.g., Antigravity plan/quota), which is account-specific and is not inferable from API list prices;
+3. account or product-plan entitlement (e.g., Antigravity Gemini/third-party quota pools vs. a separate local ChatGPT/Codex subscription), which is account-specific and is not inferable from API list prices;
 4. public API list price, with official source, model, currency, unit, and checked date;
 5. actual usage or billed amount, which requires metering evidence or a receipt.
 

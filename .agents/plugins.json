@@ -1,7 +1,10 @@
 {
   "entries": [
     {
-      "path": "plugins"
+      "path": "plugins",
+      "include_only": [
+        "bot-emperor"
+      ]
     }
   ]
 }

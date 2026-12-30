@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "codex-bridge": {
+      "command": "powershell.exe",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        ".\\scripts\\codex-mcp-server.ps1"
+      ]
+    }
+  }
+}

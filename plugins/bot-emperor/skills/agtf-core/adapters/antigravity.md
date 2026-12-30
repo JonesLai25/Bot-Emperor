@@ -22,6 +22,15 @@ The manifest covers package files other than itself. Its own hash must be anchor
 4. Do not infer clean history, current skills, automatic file reading, sandbox boundaries, or permission isolation from creating a new subagent. Observe the current Antigravity session settings, declared tools, sandbox behavior (`BypassSandbox: false` vs `true`), and tool receipts; otherwise record `unknown`.
 5. Global plugin installation (`~/.gemini/config/plugins/`), workspace registration (`.agents/plugins.json`), project activation, and progressive-disclosure skill loading (`read_file` on `SKILL.md`) are separate events.
 
+## Optional cross-vendor bridge (`codex-bridge` MCP)
+
+When the optional companion plugin `codex-bridge` is installed and enabled (`codex-bridge_codex-bridge` MCP exposing `codex_exec` and `codex_review`), the Antigravity manager may route AGTF roles across model families while preserving single accountable ownership (G16):
+
+- **Executor (Codex)**: `codex_exec` with an economical high-throughput Codex model verified in the local CLI (for example `gpt-6-luna`), `sandbox: "workspace-write"` strictly scoped to an authorized `cwd`, and `ephemeral: true`.
+- **Advisor (Codex, read-only)**: `codex_exec` with a high-reasoning Codex model verified in the local CLI (for example `gpt-6.3-astra`), strictly `sandbox: "read-only"`.
+- **Independent Reviewer (Cross-family)**: Prefer Antigravity's native `agtf-reviewer` (Gemini family, no `write_file`/`edit_file` tools) when Codex authored the deliverable so implementation and acceptance are separated across both role and model family; optionally run `codex_review` as a secondary diff audit for high-risk changes.
+- **No hard dependency & model verification**: Never assume `codex-bridge` is installed or that a model slug exists without live tool evidence; when absent or unavailable, fall back cleanly to native `agtf-executor`, `agtf-advisor`, and `agtf-reviewer`.
+
 ## Cold-start task files
 
 - A pinned package revision and verified manifest inventory.

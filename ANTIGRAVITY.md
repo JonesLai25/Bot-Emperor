@@ -45,8 +45,11 @@
 # 先乾跑預覽
 .\scripts\install-antigravity.ps1 -DryRun
 
-# 正式安裝至 %USERPROFILE%\.gemini\config\plugins\bot-emperor
+# 正式安裝 bot-emperor 至 %USERPROFILE%\.gemini\config\plugins\bot-emperor
 .\scripts\install-antigravity.ps1
+
+# 若本機已登入 OpenAI Codex CLI，可同時安裝選用伴隨 Plugin codex-bridge（跨供應商 AGTF 路由）
+.\scripts\install-antigravity.ps1 -IncludeCodexBridge
 ```
 
 安裝完成後，可於 Antigravity UI 的 **Customizations / Plugins** 管理 `bot-emperor`（隨時可停用或移除，不改動 `config.json`）。

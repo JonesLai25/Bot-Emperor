@@ -3,6 +3,7 @@ param(
     [string] $TargetRoot = (Join-Path $env:USERPROFILE '.gemini\config\plugins'),
     [string] $PluginDirName = 'bot-emperor',
     [string] $BackupRoot = (Join-Path $env:TEMP 'bot-emperor-plugin-backups'),
+    [switch] $IncludeCodexBridge,
     [switch] $DryRun
 )
 
@@ -63,3 +64,33 @@ $skillCount = (Get-ChildItem -LiteralPath (Join-Path $destDir 'skills') -Directo
 $agentCount = (Get-ChildItem -LiteralPath (Join-Path $destDir 'agents') -Filter '*.md' -File -ErrorAction SilentlyContinue).Count
 Write-Output "Installed bot-emperor plugin successfully ($skillCount skills, $agentCount agents, rules/AGENTS.md = $rulesBytes bytes, SessionStart hook = active)."
 Write-Output "Manage in Antigravity Customizations: customization://$PluginDirName"
+
+if ($IncludeCodexBridge) {
+    $cbSrc = Join-Path $repoRoot 'plugins\codex-bridge'
+    $cbDst = Join-Path $TargetRoot 'codex-bridge'
+    if (-not (Test-Path -LiteralPath (Join-Path $cbSrc 'plugin.json') -PathType Leaf)) {
+        throw "Optional codex-bridge source not found at $cbSrc"
+    }
+    if (Test-Path -LiteralPath $cbDst -PathType Container) {
+        $stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
+        if (-not (Test-Path -LiteralPath $BackupRoot -PathType Container)) { New-Item -ItemType Directory -Path $BackupRoot -Force | Out-Null }
+        Copy-Item -LiteralPath $cbDst -Destination (Join-Path $BackupRoot "codex-bridge-$stamp") -Recurse -Force
+        Copy-Item -Path (Join-Path $cbSrc '*') -Destination $cbDst -Recurse -Force
+    } else {
+        Copy-Item -LiteralPath $cbSrc -Destination $cbDst -Recurse -Force
+    }
+    # Write resolved absolute path for the local Windows MCP stdio server
+    $scriptAbs = Join-Path $cbDst 'scripts\codex-mcp-server.ps1'
+    $mcpObj = @{
+        mcpServers = @{
+            'codex-bridge' = @{
+                command = 'powershell.exe'
+                args    = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', $scriptAbs)
+            }
+        }
+    }
+    $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
+    [System.IO.File]::WriteAllText((Join-Path $cbDst 'mcp_config.json'), ($mcpObj | ConvertTo-Json -Depth 6), $utf8NoBom)
+    Write-Output "Installed optional codex-bridge MCP plugin to: $cbDst"
+    Write-Output 'Manage in Antigravity Customizations: customization://codex-bridge'
+}

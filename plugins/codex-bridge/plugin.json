@@ -1,0 +1,14 @@
+{
+  "name": "codex-bridge",
+  "displayName": "Codex Bridge (MCP)",
+  "version": "1.1.0",
+  "description": "Optional companion plugin that bridges Antigravity to your locally signed-in OpenAI Codex CLI (codex exec & codex review) via a zero-dependency local Stdio MCP server.",
+  "author": "JonesLai25",
+  "homepage": "https://github.com/JonesLai25/Bot-Emperor",
+  "repository": "https://github.com/JonesLai25/Bot-Emperor",
+  "suggestedPrompts": [
+    "請用 Codex（read-only）對目前工作區變更做跨模型審查",
+    "以 AGTF 跨供應商模式：Codex gpt-6-luna 實作、Gemini agtf-reviewer 獨立驗收",
+    "請 Codex gpt-6.3-astra（read-only）針對目前架構提供反例與風險分析"
+  ]
+}

@@ -243,6 +243,23 @@ if (-not (Test-Path -LiteralPath $agentsDir -PathType Container)) {
     }
 }
 
+# 10. Verify optional companion plugin plugins/codex-bridge (portable, zero hardcoded user paths)
+$cbRoot = Join-Path $RepoRoot 'plugins\codex-bridge'
+if (Test-Path -LiteralPath $cbRoot -PathType Container) {
+    try {
+        $cbManifest = Get-Content -LiteralPath (Join-Path $cbRoot 'plugin.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+        $cbMcpRaw = Get-Content -LiteralPath (Join-Path $cbRoot 'mcp_config.json') -Raw -Encoding UTF8
+        $cbMcp = $cbMcpRaw | ConvertFrom-Json
+        if ($cbManifest.name -ne 'codex-bridge') { Fail 'plugins/codex-bridge/plugin.json name mismatch' }
+        elseif (-not $cbMcp.mcpServers.'codex-bridge') { Fail 'plugins/codex-bridge/mcp_config.json missing codex-bridge server' }
+        elseif ($cbMcpRaw -match 'C:\\\\Users\\\\') { Fail 'plugins/codex-bridge/mcp_config.json must not hardcode a personal user path' }
+        elseif (-not (Test-Path -LiteralPath (Join-Path $cbRoot 'scripts\codex-mcp-server.ps1') -PathType Leaf)) { Fail 'Missing plugins/codex-bridge/scripts/codex-mcp-server.ps1' }
+        else { Pass 'Optional companion plugin codex-bridge valid and portable' }
+    } catch {
+        Fail "codex-bridge validation failed: $_"
+    }
+}
+
 if ($failures.Count -gt 0) {
     Write-Output "`nVerification FAILED with $($failures.Count) issue(s)."
     exit 1
