@@ -7,9 +7,12 @@
 ```text
 plugins/bot-emperor/
 ├── plugin.json                     # Antigravity Plugin 清單
+├── hooks.json                      # SessionStart 自動完整性預檢 Hook（DEGRADED/BLOCKED，絕不放行 READY）
+├── hooks/
+│   └── session-start-preflight.ps1 # 核對 rules/AGENTS.md、GOVERNANCE.md 與 agtf-core/MANIFEST.sha256
 ├── README.md                       # 本說明檔（供人閱讀）
 ├── rules/
-│   └── AGENTS.md                   # 常駐中文憲章索引與觸發規則（嚴格 < 24 KB，無 frontmatter）
+│   └── AGENTS.md                   # 常駐中文憲章索引與 AGTF Core 核心責任契約（嚴格 < 24 KB，無 frontmatter）
 ├── references/
 │   ├── GOVERNANCE.md               # 正式治理基準全文（離線按需 read_file）
 │   ├── core-service-goal-calibration-r3.md      # G01 候選補充 r3

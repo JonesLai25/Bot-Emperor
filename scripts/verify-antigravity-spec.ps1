@@ -160,6 +160,52 @@ try {
     Fail "agtf-core POST test suite failed: $_"
 }
 
+# 8. Verify hooks.json and execute SessionStart preflight hook (positive + negative)
+$hooksJsonPath = Join-Path $pluginRoot 'hooks.json'
+$hookScriptPath = Join-Path $pluginRoot 'hooks\session-start-preflight.ps1'
+if (-not (Test-Path -LiteralPath $hooksJsonPath -PathType Leaf) -or -not (Test-Path -LiteralPath $hookScriptPath -PathType Leaf)) {
+    Fail 'Missing plugins/bot-emperor/hooks.json or hooks/session-start-preflight.ps1'
+} else {
+    try {
+        $hooksCfg = Get-Content -LiteralPath $hooksJsonPath -Raw -Encoding UTF8 | ConvertFrom-Json
+        $hookEntry = $hooksCfg.'bot-emperor-session-preflight'
+        if (-not $hookEntry -or -not $hookEntry.SessionStart -or $hookEntry.SessionStart.Count -lt 1) {
+            Fail 'hooks.json missing bot-emperor-session-preflight.SessionStart handler'
+        } else {
+            Pass 'hooks.json valid with SessionStart handler'
+        }
+
+        # Positive test: valid plugin root must emit strict protojson with status=DEGRADED (never READY)
+        $hookOut = (& $hookScriptPath -PluginRootOverride $pluginRoot) -join "`n"
+        $parsed = $hookOut | ConvertFrom-Json
+        $topKeys = @($parsed.PSObject.Properties.Name)
+        if ($topKeys.Count -ne 1 -or $topKeys[0] -ne 'injectSteps') {
+            Fail "SessionStart hook emitted unexpected top-level keys: $($topKeys -join ', ')"
+        } elseif ($parsed.injectSteps.Count -ne 1 -or -not $parsed.injectSteps[0].systemMessage.systemMessage) {
+            Fail 'SessionStart hook output missing injectSteps[0].systemMessage.systemMessage'
+        } else {
+            $sysMsg = [string]$parsed.injectSteps[0].systemMessage.systemMessage
+            if ($sysMsg -notlike '*status=DEGRADED*' -or $sysMsg -notlike '*ready_by_script=false*' -or $sysMsg -like '*status=READY*') {
+                Fail "SessionStart hook unexpected status text: $sysMsg"
+            } else {
+                Pass 'SessionStart hook positive test passed (strict protojson, DEGRADED, never READY)'
+            }
+        }
+
+        # Negative test: nonexistent plugin root must emit status=BLOCKED
+        $negOut = (& $hookScriptPath -PluginRootOverride (Join-Path $pluginRoot 'does-not-exist')) -join "`n"
+        $negParsed = $negOut | ConvertFrom-Json
+        $negMsg = [string]$negParsed.injectSteps[0].systemMessage.systemMessage
+        if ($negMsg -notlike '*status=BLOCKED*') {
+            Fail "SessionStart hook negative test did not emit BLOCKED: $negMsg"
+        } else {
+            Pass 'SessionStart hook negative test passed (tampered/missing root => BLOCKED)'
+        }
+    } catch {
+        Fail "hooks.json / SessionStart verification failed: $_"
+    }
+}
+
 if ($failures.Count -gt 0) {
     Write-Output "`nVerification FAILED with $($failures.Count) issue(s)."
     exit 1

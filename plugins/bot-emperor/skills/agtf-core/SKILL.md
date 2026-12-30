@@ -7,7 +7,7 @@ description: Manually use the proposed AGTF Core responsibility, contract, sessi
 
 Use this as an opt-in reference only. The package is a design candidate adapted for Antigravity; it is not a deployed framework or a guarantee that the runtime loads, isolates, or follows these instructions.
 
-For a new AGTF management session in an already enabled project, use [`SESSION-STARTUP-POST.md`](SESSION-STARTUP-POST.md) as a pre-dispatch check. The first real dispatch is recorded after it occurs; do not create a subagent just to validate POST. The checker verifies file integrity only and never declares runtime readiness. This procedure is manual, is not a project initializer or `hooks.json` hook, and does not rerun after context compaction.
+For a new AGTF management session in an already enabled project, use [`SESSION-STARTUP-POST.md`](SESSION-STARTUP-POST.md) as a pre-dispatch check. The parent `bot-emperor` plugin mounts a lightweight `SessionStart` file-integrity hook (`../../hooks.json`) that checks `GOVERNANCE.md` and `MANIFEST.sha256` on new sessions and injects `DEGRADED` or `BLOCKED` (never `READY`). Full task-level POST, project authorization, and first real dispatch recording remain manual; do not create a subagent just to validate POST, and do not rerun POST after context compaction.
 
 ## Before using the guidance
 
