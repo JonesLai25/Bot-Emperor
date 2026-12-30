@@ -110,6 +110,7 @@ $toolsList = @(
                 reasoning_effort = @{ type = 'string'; enum = @('low', 'medium', 'high', 'xhigh'); description = 'Optional model reasoning effort override.' }
                 ephemeral        = @{ type = 'boolean'; description = 'Run without saving a persistent Codex session (default: true).' }
                 ignore_rules     = @{ type = 'boolean'; description = 'Skip loading Codex execpolicy .rules files to reduce startup overhead (default: false).' }
+                search           = @{ type = 'boolean'; description = 'Enable Codex live web search (--search) so web lookup runs on Codex quota (default: false).' }
             }
             required   = @('prompt')
         }
@@ -158,7 +159,7 @@ while ($true) {
             result  = @{
                 protocolVersion = $proto
                 capabilities    = @{ tools = @{} }
-                serverInfo      = @{ name = 'codex-bridge'; version = '1.1.0' }
+                serverInfo      = @{ name = 'codex-bridge'; version = '1.2.0' }
             }
         }
         continue
@@ -196,9 +197,11 @@ while ($true) {
                 if ($sandbox -ne 'read-only' -and $sandbox -ne 'workspace-write') { throw "Unsupported sandbox mode: $sandbox" }
                 $ephemeral = if ($argsObj.PSObject.Properties['ephemeral'] -and $null -ne $argsObj.ephemeral) { [bool]$argsObj.ephemeral } else { $true }
                 $ignoreRules = if ($argsObj.PSObject.Properties['ignore_rules'] -and $null -ne $argsObj.ignore_rules) { [bool]$argsObj.ignore_rules } else { $false }
+                $enableSearch = if ($argsObj.PSObject.Properties['search'] -and $null -ne $argsObj.search) { [bool]$argsObj.search } else { $false }
 
                 $tmpOut = Join-Path $env:TEMP ("codex-mcp-" + [guid]::NewGuid().ToString('N') + '.txt')
                 $cliArgs = [System.Collections.Generic.List[string]]::new()
+                if ($enableSearch) { $cliArgs.Add('--search') }
                 $cliArgs.Add('exec')
                 $cliArgs.Add('-s'); $cliArgs.Add($sandbox)
                 $cliArgs.Add('--skip-git-repo-check')
