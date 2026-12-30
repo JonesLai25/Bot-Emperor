@@ -1,0 +1,11 @@
+{
+  "bot-emperor-session-preflight": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\hooks\\session-start-preflight.ps1",
+        "timeout": 15
+      }
+    ]
+  }
+}

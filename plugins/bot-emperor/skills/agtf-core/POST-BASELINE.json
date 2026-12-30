@@ -1,0 +1,13 @@
+{
+  "candidate_version": "0.1.1-antigravity",
+  "status": "candidate_manual_only_not_activated",
+  "base_core_version": "0.1.1",
+  "base_public_commit": "0e1a8fe3001c974c6ac2b1af6660eea32ff5b5d0",
+  "source_codex_commit": "551ee8a1a04c316e18009abee3440f4b328bb5bd",
+  "local_read_only_source": "https://github.com/JonesLai25/Bot-Emperor/tree/0e1a8fe3001c974c6ac2b1af6660eea32ff5b5d0/agtf-session-startup-post/candidate-0.1.1",
+  "published_base_modified": false,
+  "integration": "always-on Team Core rules in rules/AGENTS.md + plugin root hooks.json SessionStart integrity preflight (DEGRADED/BLOCKED only, never READY) + manual task-scoped POST",
+  "recovery": { "maturity": "archived", "behavior_test": "NOT_TESTED" },
+  "ais": { "maturity": "not_implemented", "behavior_test": "NOT_TESTED" },
+  "rollback": "Remove plugins/bot-emperor/skills/agtf-core or disable the bot-emperor plugin; published source files remain untouched."
+}
