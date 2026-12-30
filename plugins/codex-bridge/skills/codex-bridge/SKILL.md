@@ -13,11 +13,11 @@ This optional companion plugin exposes two MCP tools backed by your locally sign
   - Pass `sandbox: "workspace-write"` only when the user explicitly authorizes Codex to edit files in `cwd`.
 - **`codex_review`**: Runs `codex review` non-interactively on uncommitted changes (`uncommitted: true`), a base branch (`base`), or a specific commit (`commit`).
 
-## AGTF Cross-Vendor Routing Pattern
+## Default AGTF Cross-Vendor Routing
 
-When paired with `bot-emperor` (AGTF):
+When `codex-bridge` is enabled alongside `bot-emperor` (AGTF), this cross-vendor split is the default delegation policy (no need to opt in per task):
 1. **Manager**: Antigravity main conversation retains single accountable ownership (G16).
-2. **Executor**: Delegate high-iteration bounded implementation to `codex_exec` with a fast economical Codex model (e.g., `gpt-6-luna`, `sandbox: "workspace-write"` within an authorized `cwd`), or use native `agtf-executor`.
-3. **Advisor**: Delegate complex pre-flight risk/counterexample analysis to `codex_exec` with a high-reasoning Codex model (e.g., `gpt-6.3-astra`, strictly `sandbox: "read-only"`), or use native `agtf-advisor`.
-4. **Independent Reviewer**: Prefer Antigravity's native `agtf-reviewer` (Gemini family, no `write_file`/`edit_file` tools) to achieve **cross-vendor independent acceptance** when Codex authored the deliverable; optionally add `codex_review` for high-risk diffs.
-5. **Fallback**: If `codex-bridge` is disabled or Codex CLI is unavailable, fall back cleanly to native `agtf-executor` / `agtf-advisor` / `agtf-reviewer` without blocking work.
+2. **Executor (default)**: Delegate bounded implementation/testing to `codex_exec` with `model: "gpt-6-luna"`, `sandbox: "workspace-write"` within an authorized `cwd`, and `ephemeral: true`.
+3. **Advisor (default)**: Delegate pre-flight risk/counterexample analysis to `codex_exec` with `model: "gpt-6.3-astra"`, strictly `sandbox: "read-only"`, and `ephemeral: true`.
+4. **Independent Reviewer (default)**: Use Antigravity's native `agtf-reviewer` (Gemini family, `flash`, no `write_file`/`edit_file` tools) for **cross-vendor independent acceptance**; optionally add `codex_review` for high-risk diffs.
+5. **Fallback**: If `codex-bridge` is disabled or Codex CLI is unavailable, fall back cleanly to native `agtf-executor` / `agtf-advisor` / `agtf-reviewer`.

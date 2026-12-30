@@ -72,7 +72,11 @@
 
 - **共用最小驗收規則**：(1) 驗收須綁定不可變或具 SHA-256 雜湊的成果版本；(2) 每項必要條件必有可觀察方法，必要項為 `unknown` 即不可接受；(3) 失敗須留可用反例並只修必要範圍再複驗；(4) 接受代表原始需求達成，而非僅檔案寫出或程序退出碼為 0。
 - **內建原生 SubAgent 角色**：本 Plugin 已於 [`../agents/`](../agents/agtf-executor.md) 註冊 3 個 Antigravity 原生 SubAgent，主對話擔任管理者時可直接經 `invoke_subagent` 呼叫：`agtf-executor`（執行者，含寫檔與命令工具）、`agtf-advisor`（純唯讀顧問，僅 `read_file`/`search_web`）、`agtf-reviewer`（獨立驗收者，僅 `read_file`/`run_command`/`manage_task`，不含改檔工具）；派工時依任務複雜度動態指定 `Model` 層級與 `Workspace` 模式。
-- **選用跨供應商異質路由（`codex-bridge` MCP）**：若環境同時啟用選用伴隨 Plugin `codex-bridge`（提供 `codex_exec`／`codex_review`），主對話可將高頻執行改派 Codex 輕量層（如 `gpt-6-luna`，授權範圍內 `workspace-write`）、高難度唯讀顧問改派 Codex 高階層（如 `gpt-6.3-astra`，鎖定 `read-only`），並由 Antigravity 原生 `agtf-reviewer`（Gemini 家族、無改檔工具）執行**跨模型家族獨立驗收**；未啟用 `codex-bridge` 時自動退回原生 SubAgent，不構成硬依賴。
+- **預設跨供應商異質路由（`codex-bridge` MCP 可用時預設啟用）**：在本機環境已啟用 `codex-bridge_codex-bridge` MCP（提供 `codex_exec`／`codex_review`）時，凡進入多角色分工、高頻執行委派或重要風險顧問分析，**預設優先採用跨供應商路由**以善用 Codex 額度並達成跨模型隔離：
+  - **執行者（預設）**：經 `codex_exec` 派給 **`gpt-6-luna`**（授權範圍內 `sandbox: "workspace-write"`、`ephemeral: true`）；
+  - **唯讀顧問（預設）**：經 `codex_exec` 派給 **`gpt-6.3-astra`**（鎖定 `sandbox: "read-only"`、`ephemeral: true`）；
+  - **獨立驗收者（預設）**：派給 Antigravity 原生 **`agtf-reviewer`**（Gemini 家族、`flash`、無改檔工具），落實**跨模型家族獨立驗收**（高風險 diff 可輔以 `codex_review`）；
+  - **例外與自動退回**：極簡一步可完成之小任務仍直接完成（P23 已足則止）；若使用者另行指定模型，或 `codex-bridge` 未啟用／不可用，自動退回原生 `agtf-executor`/`agtf-advisor`/`agtf-reviewer`。
 - **能力與邊界聲明**：模型名稱、提示詞或角色標籤不構成平台權限或唯讀隔離的證明；外部發布、部署、覆寫既有成果均為獨立副作用，須另確認授權。目前 `Recovery` 維持 `archived`、`AIS` 維持 `not_implemented`，不得宣稱已啟用；若任務依賴這兩項能力，受影響步驟維持阻擋。
 
 ## Skills 按需觸發與使用情境

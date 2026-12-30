@@ -22,14 +22,14 @@ The manifest covers package files other than itself. Its own hash must be anchor
 4. Do not infer clean history, current skills, automatic file reading, sandbox boundaries, or permission isolation from creating a new subagent. Observe the current Antigravity session settings, declared tools, sandbox behavior (`BypassSandbox: false` vs `true`), and tool receipts; otherwise record `unknown`.
 5. Global plugin installation (`~/.gemini/config/plugins/`), workspace registration (`.agents/plugins.json`), project activation, and progressive-disclosure skill loading (`read_file` on `SKILL.md`) are separate events.
 
-## Optional cross-vendor bridge (`codex-bridge` MCP)
+## Default cross-vendor routing (`codex-bridge` MCP when available)
 
-When the optional companion plugin `codex-bridge` is installed and enabled (`codex-bridge_codex-bridge` MCP exposing `codex_exec` and `codex_review`), the Antigravity manager may route AGTF roles across model families while preserving single accountable ownership (G16):
+When the companion plugin `codex-bridge` is installed and active (`codex-bridge_codex-bridge` MCP exposing `codex_exec` and `codex_review`), default AGTF delegation routes across model families while the Antigravity main conversation retains single accountable ownership (G16):
 
-- **Executor (Codex)**: `codex_exec` with an economical high-throughput Codex model verified in the local CLI (for example `gpt-6-luna`), `sandbox: "workspace-write"` strictly scoped to an authorized `cwd`, and `ephemeral: true`.
-- **Advisor (Codex, read-only)**: `codex_exec` with a high-reasoning Codex model verified in the local CLI (for example `gpt-6.3-astra`), strictly `sandbox: "read-only"`.
-- **Independent Reviewer (Cross-family)**: Prefer Antigravity's native `agtf-reviewer` (Gemini family, no `write_file`/`edit_file` tools) when Codex authored the deliverable so implementation and acceptance are separated across both role and model family; optionally run `codex_review` as a secondary diff audit for high-risk changes.
-- **No hard dependency & model verification**: Never assume `codex-bridge` is installed or that a model slug exists without live tool evidence; when absent or unavailable, fall back cleanly to native `agtf-executor`, `agtf-advisor`, and `agtf-reviewer`.
+- **Executor (default)**: `codex_exec` with `model: "gpt-6-luna"`, `sandbox: "workspace-write"` strictly scoped to an authorized `cwd`, and `ephemeral: true`.
+- **Advisor (default, read-only)**: `codex_exec` with `model: "gpt-6.3-astra"`, strictly `sandbox: "read-only"`, and `ephemeral: true`.
+- **Independent Reviewer (default, cross-family)**: Antigravity native `agtf-reviewer` (Gemini family, `Model: "flash"`, no `write_file`/`edit_file` tools) so implementation and acceptance are separated across both role and model family; optionally add `codex_review` for high-risk diffs.
+- **Fallback & scope**: Trivial one-step tasks still execute directly (P23). If the user explicitly requests a different model, or if `codex-bridge` is disabled/unavailable, fall back cleanly to native `agtf-executor`, `agtf-advisor`, and `agtf-reviewer`.
 
 ## Cold-start task files
 
