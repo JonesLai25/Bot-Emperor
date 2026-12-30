@@ -13,6 +13,10 @@ plugins/bot-emperor/
 ├── README.md                       # 本說明檔（供人閱讀）
 ├── rules/
 │   └── AGENTS.md                   # 常駐中文憲章索引與 AGTF Core 核心責任契約（嚴格 < 24 KB，無 frontmatter）
+├── agents/                         # Antigravity 原生靜態 SubAgent 角色定義
+│   ├── agtf-executor.md            # 執行者（read/edit/write/run_command/manage_task/search_web）
+│   ├── agtf-advisor.md             # 唯讀顧問（read_file/search_web）
+│   └── agtf-reviewer.md            # 獨立驗收者（read_file/run_command/manage_task，無寫檔工具）
 ├── references/
 │   ├── GOVERNANCE.md               # 正式治理基準全文（離線按需 read_file）
 │   ├── core-service-goal-calibration-r3.md      # G01 候選補充 r3

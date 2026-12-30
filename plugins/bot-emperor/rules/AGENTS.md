@@ -71,6 +71,7 @@
 | 獨立驗收者 | 對每項必要條件判 `pass`/`fail`/`unknown`；定位反例與局部修正需求 | 不驗收自己主要建構的成果；不以作者自述替代觀察 | 被驗收版本雜湊、準則、方法、觀察結果、缺陷位置 |
 
 - **共用最小驗收規則**：(1) 驗收須綁定不可變或具 SHA-256 雜湊的成果版本；(2) 每項必要條件必有可觀察方法，必要項為 `unknown` 即不可接受；(3) 失敗須留可用反例並只修必要範圍再複驗；(4) 接受代表原始需求達成，而非僅檔案寫出或程序退出碼為 0。
+- **內建原生 SubAgent 角色**：本 Plugin 已於 [`../agents/`](../agents/agtf-executor.md) 註冊 3 個 Antigravity 原生 SubAgent，主對話擔任管理者時可直接經 `invoke_subagent` 呼叫：`agtf-executor`（執行者，含寫檔與命令工具）、`agtf-advisor`（純唯讀顧問，僅 `read_file`/`search_web`）、`agtf-reviewer`（獨立驗收者，僅 `read_file`/`run_command`/`manage_task`，不含改檔工具）；派工時依任務複雜度動態指定 `Model` 層級與 `Workspace` 模式。
 - **能力與邊界聲明**：模型名稱、提示詞或角色標籤不構成平台權限或唯讀隔離的證明；外部發布、部署、覆寫既有成果均為獨立副作用，須另確認授權。目前 `Recovery` 維持 `archived`、`AIS` 維持 `not_implemented`，不得宣稱已啟用；若任務依賴這兩項能力，受影響步驟維持阻擋。
 
 ## Skills 按需觸發與使用情境

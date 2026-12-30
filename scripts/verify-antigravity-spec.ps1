@@ -206,6 +206,43 @@ if (-not (Test-Path -LiteralPath $hooksJsonPath -PathType Leaf) -or -not (Test-P
     }
 }
 
+# 9. Verify native plugin subagents under plugins/bot-emperor/agents/*.md
+$agentsDir = Join-Path $pluginRoot 'agents'
+$expectedAgents = @('agtf-advisor', 'agtf-executor', 'agtf-reviewer')
+if (-not (Test-Path -LiteralPath $agentsDir -PathType Container)) {
+    Fail 'Missing plugins/bot-emperor/agents directory'
+} else {
+    foreach ($ag in $expectedAgents) {
+        $agFile = Join-Path $agentsDir "$ag.md"
+        if (-not (Test-Path -LiteralPath $agFile -PathType Leaf)) {
+            Fail "Missing native subagent definition: agents/$ag.md"
+            continue
+        }
+        $raw = Get-Content -LiteralPath $agFile -Raw -Encoding UTF8
+        if ($raw -notmatch '(?s)^---\r?\n(.*?)\r?\n---') {
+            Fail "Missing YAML frontmatter in agents/$ag.md"
+            continue
+        }
+        $fm = $Matches[1]
+        if ($fm -notmatch "(?m)^name:\s*$ag\s*$") { Fail "agents/$ag.md name mismatch" }
+        elseif ($fm -notmatch '(?m)^description:\s*\S+') { Fail "agents/$ag.md missing description" }
+        elseif ($fm -notmatch '(?m)^subagent:\s*true\s*$') { Fail "agents/$ag.md must set subagent: true" }
+        elseif ($fm -notmatch '(?m)^mainAgent:\s*false\s*$') { Fail "agents/$ag.md must set mainAgent: false" }
+        elseif ($fm -notmatch '(?m)^tools:\s*\[(.+)\]\s*$') { Fail "agents/$ag.md must declare explicit tools list" }
+        elseif ($fm -match '(?m)^(model|color):') { Fail "agents/$ag.md must not declare unsupported model/color fields" }
+        else {
+            $toolsStr = $Matches[1]
+            if (($ag -eq 'agtf-advisor' -or $ag -eq 'agtf-reviewer') -and ($toolsStr -match '\b(write_file|edit_file)\b')) {
+                Fail "agents/$ag.md must not grant write_file/edit_file"
+            } elseif ($ag -eq 'agtf-advisor' -and ($toolsStr -match '\brun_command\b')) {
+                Fail 'agents/agtf-advisor.md must be strictly read-only (no run_command)'
+            } else {
+                Pass "Native subagent '$ag' valid (tools: [$toolsStr])"
+            }
+        }
+    }
+}
+
 if ($failures.Count -gt 0) {
     Write-Output "`nVerification FAILED with $($failures.Count) issue(s)."
     exit 1

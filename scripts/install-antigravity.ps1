@@ -60,5 +60,6 @@ if ($rulesBytes -gt 24000) {
 }
 
 $skillCount = (Get-ChildItem -LiteralPath (Join-Path $destDir 'skills') -Directory).Count
-Write-Output "Installed bot-emperor plugin successfully ($skillCount skills, rules/AGENTS.md = $rulesBytes bytes, SessionStart hook = active)."
+$agentCount = (Get-ChildItem -LiteralPath (Join-Path $destDir 'agents') -Filter '*.md' -File -ErrorAction SilentlyContinue).Count
+Write-Output "Installed bot-emperor plugin successfully ($skillCount skills, $agentCount agents, rules/AGENTS.md = $rulesBytes bytes, SessionStart hook = active)."
 Write-Output "Manage in Antigravity Customizations: customization://$PluginDirName"
